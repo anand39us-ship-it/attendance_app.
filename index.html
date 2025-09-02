@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Attendance Pro - Mobile</title>
+    <!-- Tailwind CSS via CDN for mobile optimization -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Mobile-optimized styles */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        body {
+            overscroll-behavior: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .mobile-card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-card:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-mobile {
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-mobile:active {
+            transform: scale(0.96);
+        }
+        
+        input, select, textarea {
+            font-size: 16px !important; /* Prevent zoom on iOS */
+        }
+        
+        @media (max-width: 640px) {
+            .mobile-stack {
+                flex-direction: column;
+            }
+            
+            .mobile-padding {
+                padding: 16px;
+            }
+            
+            .mobile-text-lg {
+                font-size: 18px;
+            }
+        }
+        
+        /* Safe area insets for iPhone X and newer */
+        .safe-area-top {
+            padding-top: constant(safe-area-inset-top);
+            padding-top: env(safe-area-inset-top);
+        }
+        
+        .safe-area-bottom {
+            padding-bottom: constant(safe-area-inset-bottom);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen safe-area-bottom">
+    <!-- Admin Registration Screen -->
+    <div id="admin-register-screen" class="hidden min-h-screen gradient-bg flex items-center justify-center p-4 safe-area-top">
+        <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md mobile-card">
+            <div class="text-center mb-6">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f2bfeb4f-e604-4fb7-ba75-a969b56f557f.png" alt="Company logo with modern abstract design in blue and purple gradient colors representing time and attendance tracking" class="w-full h-full object-contain">
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800">Register Admin</h1>
+                <p class="text-gray-600 mt-2 text-sm">Create the first administrator account</p>
+            </div>
+            
+            <form id="admin-register-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="admin-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your full name" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="admin-username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Choose a username" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="admin-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Choose a strong password" required>
+                </div>
+                
+                <button type="submit" class="w-full gradient-bg text-white py-3 rounded-lg font-semibold btn-mobile">
+                    Register Admin
+                </button>
+            </form>
+            
+            <div class="mt-4 text-center">
+                <p class="text-xs text-gray-600">This page is for initial admin setup only.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="hidden min-h-screen gradient-bg flex items-center justify-center p-4 safe-area-top">
+        <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md mobile-card">
+            <div class="text-center mb-6">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f2bfeb4f-e604-4fb7-ba75-a969b56f557f.png" alt="Company logo with modern abstract design in blue and purple gradient colors representing time and attendance tracking" class="w-full h-full object-contain">
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800 mobile-text-lg">Attendance Pro</h1>
+                <p class="text-gray-600 mt-2 text-sm">Sign in to track your attendance</p>
+            </div>
+            
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter username" required autocomplete="username">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="w-full gradient-bg text-white py-3 rounded-lg font-semibold btn-mobile">
+                    Sign In
+                </button>
+            </form>
+            
+            <div class="mt-4 text-center">
+                <p class="text-xs text-gray-600">Use your registered credentials.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden min-h-screen bg-gray-100 safe-area-top">
+        <div class="bg-white shadow-sm p-4 sticky top-0 z-10">
+            <div class="flex items-center justify-between">
+                <h1 class="text-xl font-bold text-gray-800">Admin Dashboard</h1>
+                <div class="flex items-center space-x-2">
+                    <button onclick="showChangePasswordModal()" class="bg-yellow-200 text-yellow-800 px-3 py-1 rounded-lg text-sm">
+                        Change Password
+                    </button>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-3 py-1 rounded-lg text-sm">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="bg-white rounded-xl shadow-sm p-4 mobile-card">
+                    <div class="text-center">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-users text-blue-600"></i>
+                        </div>
+                        <p class="text-xs text-gray-500">Employees</p>
+                        <p id="admin-employees-count" class="text-lg font-bold text-gray-800">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-4 mobile-card">
+                    <div class="text-center">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-check-circle text-green-600"></i>
+                        </div>
+                        <p class="text-xs text-gray-500">Today</p>
+                        <p id="admin-today-attendance" class="text-lg font-bold text-gray-800">0/0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-4 mobile-card">
+                    <div class="text-center">
+                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-exclamation-triangle text-red-600"></i>
+                        </div>
+                        <p class="text-xs text-gray-500">Issues</p>
+                        <p id="admin-issues-count" class="text-lg font-bold text-gray-800">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-4 mobile-card">
+                    <div class="text-center">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-map-marker-alt text-purple-600"></i>
+                        </div>
+                        <p class="text-xs text-gray-500">Locations</p>
+                        <p id="admin-locations-count" class="text-lg font-bold text-gray-800">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="bg-green-100 text-green-700 py-3 rounded-lg text-sm font-medium mobile-card" onclick="alert('Generate Report functionality to be implemented!')">
+                        <i class="fas fa-file-excel mr-1"></i> Generate Report
+                    </button>
+                    <button class="bg-purple-100 text-purple-700 py-3 rounded-lg text-sm font-medium mobile-card" onclick="alert('Settings functionality to be implemented!')">
+                        <i class="fas fa-cog mr-1"></i> Settings
+                    </button>
+                    <button class="bg-gray-100 text-gray-700 py-3 rounded-lg text-sm font-medium mobile-card" onclick="alert('View History functionality to be implemented!')">
+                        <i class="fas fa-history mr-1"></i> View History
+                    </button>
+                </div>
+            </div>
+
+            <!-- Employee Management Section -->
+            <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Employee Management</h2>
+                
+                <!-- Add Employee Form -->
+                <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-3">Add New Employee</h3>
+                    <form id="add-employee-form" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="new-employee-name" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm" placeholder="Employee's full name" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Username</label>
+                            <input type="text" id="new-employee-username" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm" placeholder="Employee's username" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="new-employee-password" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm" placeholder="Employee's password" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Assign Office</label>
+                            <select id="new-employee-office" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm" required>
+                                <option value="">Select Office</option>
+                                <!-- Options will be loaded dynamically -->
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium text-sm btn-mobile">
+                            <i class="fas fa-user-plus mr-1"></i> Add Employee
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Employee List -->
+                <h3 class="font-semibold text-gray-800 mb-3">Current Employees</h3>
+                <div id="employee-list" class="space-y-3">
+                    <!-- Employee list will be loaded dynamically -->
+                    <div class="flex items-center justify-center p-3 bg-gray-50 rounded-lg text-gray-500">
+                        Loading employees...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-xl shadow-sm p-4">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h2>
+                <div id="admin-recent-activity" class="space-y-3">
+                    <!-- Dynamic content will be loaded here -->
+                    <div class="flex items-center justify-center p-3 bg-gray-50 rounded-lg text-gray-500">
+                        Loading recent activity...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Dashboard -->
+    <div id="employee-dashboard" class="hidden min-h-screen bg-gray-100 safe-area-top">
+        <div class="bg-white shadow-sm p-4 sticky top-0 z-10">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-xl font-bold text-gray-800">My Attendance</h1>
+                    <p id="employee-welcome-message" class="text-xs text-gray-600">Welcome, User</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="showChangePasswordModal()" class="bg-yellow-200 text-yellow-800 px-3 py-1 rounded-lg text-sm">
+                        Change Password
+                    </button>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 px-3 py-1 rounded-lg text-sm">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4">
+            <!-- Current Status -->
+            <div id="employee-current-status" class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 mobile-card">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-blue-800 text-sm">Today's Status</p>
+                        <p id="employee-status-detail" class="text-blue-600 text-xs">Loading status...</p>
+                    </div>
+                    <div id="employee-status-badge" class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs">
+                        Inactive
+                    </div>
+                </div>
+            </div>
+
+            <!-- Check-in/Check-out Buttons -->
+            <div class="grid grid-cols-1 gap-4 mb-6">
+                <div class="bg-white border-2 border-green-200 rounded-xl p-4 text-center mobile-card" onclick="checkIn()">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-fingerprint text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Check In</h3>
+                    <p class="text-gray-600 text-xs mb-3">Record your arrival with location</p>
+                    <button class="w-full bg-green-600 text-white py-2 rounded-lg btn-mobile">
+                        Check In Now
+                    </button>
+                </div>
+
+                <div class="bg-white border-2 border-red-200 rounded-xl p-4 text-center mobile-card" onclick="checkOut()">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-sign-out-alt text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Check Out</h3>
+                    <p class="text-gray-600 text-xs mb-3">Record your departure with location</p>
+                    <button class="w-full bg-red-600 text-white py-2 rounded-lg btn-mobile">
+                        Check Out Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Location Info -->
+            <div id="employee-location-info" class="bg-white rounded-xl shadow-sm p-4 mb-6 mobile-card">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-gray-800 text-sm">Assigned Office</p>
+                        <p id="employee-assigned-office" class="text-gray-600 text-xs">Loading office info...</p>
+                    </div>
+                    <div id="employee-office-status-badge" class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-xs">
+                        Unknown
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Records -->
+            <div class="bg-white rounded-xl shadow-sm p-4">
+                <h3 class="font-semibold text-gray-800 mb-4 text-sm">Recent Records</h3>
+                <div id="employee-recent-records" class="space-y-2">
+                    <!-- Dynamic content will be loaded here -->
+                    <div class="flex items-center justify-center p-2 bg-gray-50 rounded-lg text-gray-500">
+                        No recent attendance records.
+                    </div>
+                </div>
+                
+                <button class="w-full bg-blue-600 text-white py-2 rounded-lg mt-4 btn-mobile" onclick="alert('Download Report functionality to be implemented!')">
+                    <i class="fas fa-download mr-2"></i> Download Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Verification Modal -->
+    <div id="location-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 safe-area-top safe-area-bottom">
+        <div class="bg-white rounded-xl p-4 w-full max-w-sm mobile-card">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Location Verification</h3>
+            
+            <div class="mb-4">
+                <div class="w-full h-40 bg-gray-200 rounded-lg mb-3 flex items-center justify-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a0924620-7b12-4651-91bb-3ada13cea0d6.png" alt="Map showing current location verification with blue marker indicating user position and green circle showing 100m office radius" class="w-full h-full object-cover rounded-lg">
+                </div>
+                <p class="text-sm text-gray-600 text-center">Verifying your location against office coordinates...</p>
+                
+                <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+                    <div class="flex items-center text-sm">
+                        <i class="fas fa-map-marker-alt text-blue-600 mr-2"></i>
+                        <span id="modal-office-location">Office: Loading...</span>
+                    </div>
+                    <div class="flex items-center text-sm mt-1">
+                        <i class="fas fa-location-arrow text-green-600 mr-2"></i>
+                        <span id="current-location">Getting your location...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex space-x-3">
+                <button class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-medium btn-mobile" onclick="hideModal()">
+                    Cancel
+                </button>
+                <button class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-medium btn-mobile" id="confirm-location-btn" onclick="confirmLocation()">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="change-password-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 safe-area-top safe-area-bottom">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mobile-card">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Change Password</h3>
+            <form id="change-password-form" class="space-y-4">
+                <div>
+                    <label for="old-password" class="block text-sm font-medium text-gray-700 mb-1">Current Password</label>
+                    <input type="password" id="old-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" required autocomplete="current-password">
+                </div>
+                <div>
+                    <label for="new-password" class="block text-sm font-medium text-gray-700 mb-1">New Password</label>
+                    <input type="password" id="new-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" required autocomplete="new-password">
+                </div>
+                <div>
+                    <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm New Password</label>
+                    <input type="password" id="confirm-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" required autocomplete="new-password">
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" onclick="hideChangePasswordModal()" class="bg-gray-300 text-gray-700 py-2 px-4 rounded-lg font-medium btn-mobile">Cancel</button>
+                    <button type="submit" class="bg-yellow-500 text-white py-2 px-4 rounded-lg font-semibold btn-mobile">Change</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="hidden fixed top-4 right-4 left-4 bg-white shadow-lg rounded-lg p-4 border-l-4 border-red-500 z-50 mobile-card">
+        <div class="flex items-start">
+            <div id="notification-icon-container" class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                <i id="notification-icon" class="fas fa-exclamation-triangle text-red-600 text-sm"></i>
+            </div>
+            <div class="flex-1">
+                <p id="notification-title" class="font-semibold text-gray-800 text-sm">Location Alert!</p>
+                <p id="notification-message" class="text-gray-600 text-xs">You're 250m from assigned office. Admin notified.</p>
+            </div>
+            <button class="ml-2 text-gray-400 hover:text-gray-600" onclick="hideNotification()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 flex items-center">
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mr-3"></div>
+            <p class="text-gray-800">Processing...</p>
+        </div>
+    </div>
+
+    <script>
+        // Base URL for your backend API
+        const API_BASE_URL = 'http://localhost:5000/api'; // Change if your backend runs on a different port/domain
+
+        // App state and data
+        let currentUser = null;
+        let currentGeolocationData = null; // Stores the raw geolocation data
+        let currentOfficeLocation = null; // Stores the office location for the logged-in user
+        let attendanceAction = null; // 'checkin' or 'checkout'
+
+        // DOM Elements
+        const adminRegisterScreen = document.getElementById('admin-register-screen');
+        const loginScreen = document.getElementById('login-screen');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const employeeDashboard = document.getElementById('employee-dashboard');
+        const locationModal = document.getElementById('location-modal');
+        const changePasswordModal = document.getElementById('change-password-modal');
+        const notification = document.getElementById('notification');
+        const loading = document.getElementById('loading');
+        const currentLocationElement = document.getElementById('current-location');
+        const modalOfficeLocationElement = document.getElementById('modal-office-location');
+        const notificationTitle = document.getElementById('notification-title');
+        const notificationMessage = document.getElementById('notification-message');
+        const notificationIconContainer = document.getElementById('notification-icon-container');
+        const notificationIcon = document.getElementById('notification-icon');
+
+        // Admin Registration Elements
+        const adminRegisterForm = document.getElementById('admin-register-form');
+
+        // Admin Dashboard Elements
+        const adminEmployeesCount = document.getElementById('admin-employees-count');
+        const adminTodayAttendance = document.getElementById('admin-today-attendance');
+        const adminIssuesCount = document.getElementById('admin-issues-count');
+        const adminLocationsCount = document.getElementById('admin-locations-count');
+        const adminRecentActivity = document.getElementById('admin-recent-activity');
+
+        // New Admin Employee Management Elements
+        const addEmployeeForm = document.getElementById('add-employee-form');
+        const newEmployeeNameInput = document.getElementById('new-employee-name');
+        const newEmployeeUsernameInput = document.getElementById('new-employee-username');
+        const newEmployeePasswordInput = document.getElementById('new-employee-password');
+        const newEmployeeOfficeSelect = document.getElementById('new-employee-office');
+        const employeeListDiv = document.getElementById('employee-list');
+
+        // Change Password Elements
+        const changePasswordForm = document.getElementById('change-password-form');
+
+        // Employee Dashboard Elements
+        const employeeWelcomeMessage = document.getElementById('employee-welcome-message');
+        const employeeStatusDetail = document.getElementById('employee-status-detail');
+        const employeeStatusBadge = document.getElementById('employee-status-badge');
+        const employeeAssignedOffice = document.getElementById('employee-assigned-office');
+        const employeeOfficeStatusBadge = document.getElementById('employee-office-status-badge');
+        const employeeRecentRecords = document.getElementById('employee-recent-records');
+
+        // Utility Functions
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+
+        function getUserRole() {
+            return localStorage.getItem('userRole');
+        }
+
+        function getUserName() {
+            return localStorage.getItem('userName');
+        }
+
+        function getUserId() {
+            return localStorage.getItem('userId');
+        }
+
+        function setUserId(id) {
+            localStorage.setItem('userId', id);
+        }
+
+        // API Request Helper
+        async function apiRequest(endpoint, method = 'GET', body = null, authRequired = true) {
+            const headers = {
+                'Content-Type': 'application/json',
+            };
+            if (authRequired) {
+                const token = getToken();
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                } else {
+                    throw new Error('Authentication token not found.');
+                }
+            }
+
+            const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                method,
+                headers,
+                body: body ? JSON.stringify(body) : null,
+            });
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errorMsg = data.message || `API Error: ${response.statusText}`;
+                throw new Error(errorMsg);
+            }
+            return data;
+        }
+
+        // Geolocation Functions
+        function checkGeolocationSupport() {
+            if (!navigator.geolocation) {
+                showNotification('Error', 'Geolocation is not supported by your browser. Please use a modern browser.', 'red');
+                return false;
+            }
+            return true;
+        }
+
+        function getCurrentLocation() {
+            return new Promise((resolve, reject) => {
+                if (!checkGeolocationSupport()) {
+                    reject('Geolocation not supported');
+                    return;
+                }
+
+                const options = {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                };
+
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const loc = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude,
+                            accuracy: position.coords.accuracy
+                        };
+                        resolve(loc);
+                    },
+                    (error) => {
+                        let errorMsg = 'Unable to get your location. ';
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                errorMsg += 'Please enable location permissions in your browser settings.';
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMsg += 'Location information is unavailable.';
+                                break;
+                            case error.TIMEOUT:
+                                errorMsg += 'Location request timed out.';
+                                break;
+                            default:
+                                errorMsg += 'An unknown error occurred.';
+                        }
+                        reject(errorMsg);
+                    },
+                    options
+                );
+            });
+        }
+
+        // UI Functions
+        function showLoading(message = 'Processing...') {
+            loading.querySelector('p').textContent = message;
+            loading.classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            loading.classList.add('hidden');
+        }
+
+        function showNotification(title, message, type = 'red') {
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            notification.classList.remove('hidden', 'border-red-500', 'border-green-500', 'border-blue-500');
+            notificationIconContainer.classList.remove('bg-red-100', 'bg-green-100', 'bg-blue-100');
+            notificationIcon.classList.remove('text-red-600', 'text-green-600', 'text-blue-600', 'fa-exclamation-triangle', 'fa-check-circle', 'fa-info-circle');
+
+            if (type === 'red') {
+                notification.classList.add('border-red-500');
+                notificationIconContainer.classList.add('bg-red-100');
+                notificationIcon.classList.add('fa-exclamation-triangle', 'text-red-600');
+            } else if (type === 'green') {
+                notification.classList.add('border-green-500');
+                notificationIconContainer.classList.add('bg-green-100');
+                notificationIcon.classList.add('fa-check-circle', 'text-green-600');
+            } else if (type === 'blue') {
+                notification.classList.add('border-blue-500');
+                notificationIconContainer.classList.add('bg-blue-100');
+                notificationIcon.classList.add('fa-info-circle', 'text-blue-600');
+            }
+            
+            setTimeout(hideNotification, 5000);
+        }
+
+        function hideNotification() {
+            notification.classList.add('hidden');
+        }
+
+        // Admin Registration Logic
+        adminRegisterForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('admin-name').value;
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+
+            if (!name || !username || !password) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            showLoading('Registering admin...');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/register-admin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(data.message + '\nYou can now log in with your admin credentials.');
+                    adminRegisterScreen.classList.add('hidden');
+                    loginScreen.classList.remove('hidden');
+                } else {
+                    alert(data.message || 'Admin registration failed.');
+                }
+            } catch (error) {
+                console.error('Admin registration error:', error);
+                alert('An error occurred during registration. Please try again.');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Change Password Modal Functions
+        function showChangePasswordModal() {
+            changePasswordForm.reset();
+            changePasswordModal.classList.remove('hidden');
+        }
+
+        function hideChangePasswordModal() {
+            changePasswordModal.classList.add('hidden');
+        }
+
+        changePasswordForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const oldPassword = document.getElementById('old-password').value.trim();
+            const newPassword = document.getElementById('new-password').value.trim();
+            const confirmPassword = document.getElementById('confirm-password').value.trim();
+
+            if (newPassword !== confirmPassword) {
+                alert('New password and confirmation do not match.');
+                return;
+            }
+            if (newPassword.length < 6) {
+                alert('New password must be at least 6 characters.');
+                return;
+            }
+
+            showLoading('Changing password...');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/change-password`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify({ oldPassword, newPassword })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Password changed successfully.');
+                    hideChangePasswordModal();
+                } else {
+                    alert(data.message || 'Failed to change password.');
+                }
+            } catch (error) {
+                console.error('Change password error:', error);
+                alert('An error occurred. Please try again.');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Location Modal Logic
+        async function showModal() {
+            if (!checkGeolocationSupport()) return;
+
+            showLoading('Getting your location...');
+            try {
+                // Fetch user's assigned office location
+                const user = await apiRequest(`/users/${getUserId()}`);
+                if (!user.officeLocation) {
+                    showNotification('Error', 'You are not assigned to an office location. Please contact admin.', 'red');
+                    hideLoading();
+                    return;
+                }
+                currentOfficeLocation = user.officeLocation; // User object now directly contains populated officeLocation
+                modalOfficeLocationElement.textContent = `Office: ${currentOfficeLocation.name} (${currentOfficeLocation.latitude.toFixed(4)}° N, ${currentOfficeLocation.longitude.toFixed(4)}° W)`;
+
+                currentGeolocationData = await getCurrentLocation();
+                currentLocationElement.textContent = 
+                    `${currentGeolocationData.lat.toFixed(6)}° N, ${currentGeolocationData.lng.toFixed(6)}° W`;
+                
+                locationModal.classList.remove('hidden');
+            } catch (error) {
+                console.error('Error showing location modal:', error);
+                showNotification('Error', error.message || 'Failed to get location or office info.', 'red');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function hideModal() {
+            locationModal.classList.add('hidden');
+            currentGeolocationData = null; // Clear data after modal closes
+            attendanceAction = null;
+        }
+
+        async function confirmLocation() {
+            hideModal();
+            showLoading('Recording attendance...');
+            
+            try {
+                if (!currentGeolocationData || !attendanceAction) {
+                    throw new Error('Geolocation data or attendance action missing.');
+                }
+
+                let response;
+                if (attendanceAction === 'checkin') {
+                    response = await apiRequest('/attendance/checkin', 'POST', {
+                        lat: currentGeolocationData.lat,
+                        lng: currentGeolocationData.lng,
+                        accuracy: currentGeolocationData.accuracy
+                    });
+                } else if (attendanceAction === 'checkout') {
+                    response = await apiRequest('/attendance/checkout', 'POST', {
+                        lat: currentGeolocationData.lat,
+                        lng: currentGeolocationData.lng,
+                        accuracy: currentGeolocationData.accuracy
+                    });
+                }
+
+                if (response.status === 'mismatch') {
+                    showNotification('Location Alert!', `You're ${response.distance}m from assigned office. Attendance recorded with alert.`, 'red');
+                } else {
+                    showNotification('Success!', response.message, 'green');
+                }
+                
+                // Refresh employee dashboard data after attendance action
+                if (getUserRole() === 'employee') {
+                    loadEmployeeDashboardData();
+                }
+
+            } catch (error) {
+                console.error('Error confirming location:', error);
+                showNotification('Error', error.message || 'Failed to record attendance.', 'red');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Attendance Actions
+        function checkIn() {
+            attendanceAction = 'checkin';
+            showModal();
+        }
+
+        function checkOut() {
+            attendanceAction = 'checkout';
+            showModal();
+        }
+
+        // Dashboard Data Loading
+        async function loadAdminDashboardData() {
+            showLoading('Loading admin data...');
+            try {
+                const [allUsers, locations, summary, recentActivity] = await Promise.all([
+                    apiRequest('/users'), // Fetch all users
+                    apiRequest('/locations'), // Fetch all locations
+                    apiRequest('/attendance/today-summary'),
+                    apiRequest('/attendance/recent-activity')
+                ]);
+
+                const employees = allUsers.filter(u => u.role === 'employee');
+                adminEmployeesCount.textContent = employees.length;
+                adminLocationsCount.textContent = locations.length;
+                adminTodayAttendance.textContent = `${summary.checkedInToday}/${summary.totalEmployees}`;
+                adminIssuesCount.textContent = summary.issuesToday;
+
+                // Populate office dropdown for new employee form
+                newEmployeeOfficeSelect.innerHTML = '<option value="">Select Office</option>';
+                locations.forEach(loc => {
+                    const option = document.createElement('option');
+                    option.value = loc._id;
+                    option.textContent = loc.name;
+                    newEmployeeOfficeSelect.appendChild(option);
+                });
+
+                // Render employee list
+                renderEmployeeList(employees);
+
+                // Populate recent activity
+                adminRecentActivity.innerHTML = ''; // Clear previous content
+                if (recentActivity.length > 0) {
+                    recentActivity.forEach(activity => {
+                        const checkInTime = new Date(activity.checkInTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        const checkOutTime = activity.checkOutTime ? new Date(activity.checkOutTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/A';
+                        const statusClass = activity.status === 'valid' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+                        const statusText = activity.status === 'valid' ? 'Valid' : 'Alert';
+                        const timeRange = activity.checkOutTime ? `${checkInTime} - ${checkOutTime}` : `${checkInTime} - Pending Checkout`;
+
+                        adminRecentActivity.innerHTML += `
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-sm">${activity.userId ? activity.userId.name : 'Unknown User'}</p>
+                                    <p class="text-xs text-gray-600">${timeRange} (${activity.officeLocationId ? activity.officeLocationId.name : 'Unknown Office'})</p>
+                                </div>
+                                <span class="${statusClass} px-2 py-1 rounded text-xs">${statusText}</span>
+                            </div>
+                        `;
+                    });
+                } else {
+                    adminRecentActivity.innerHTML = `
+                        <div class="flex items-center justify-center p-3 bg-gray-50 rounded-lg text-gray-500">
+                            No recent activity.
+                        </div>
+                    `;
+                }
+
+            } catch (error) {
+                console.error('Error loading admin dashboard data:', error);
+                showNotification('Error', error.message || 'Failed to load admin dashboard data.', 'red');
+                // If token is invalid, redirect to login
+                if (error.message.includes('token failed') || error.message.includes('no token') || error.message.includes('Unauthorized')) {
+                    logout();
+                }
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function renderEmployeeList(employees) {
+            employeeListDiv.innerHTML = ''; // Clear existing list
+            if (employees.length === 0) {
+                employeeListDiv.innerHTML = `
+                    <div class="flex items-center justify-center p-3 bg-gray-50 rounded-lg text-gray-500">
+                        No employees registered yet.
+                    </div>
+                `;
+                return;
+            }
+
+            employees.forEach(employee => {
+                const employeeCard = document.createElement('div');
+                employeeCard.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                employeeCard.innerHTML = `
+                    <div>
+                        <p class="font-medium text-sm">${employee.name} (${employee.username})</p>
+                        <p class="text-xs text-gray-600">Role: ${employee.role} | Office: ${employee.officeLocation ? employee.officeLocation.name : 'N/A'}</p>
+                    </div>
+                    <button class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs mobile-card" data-employee-id="${employee._id}" onclick="deleteEmployee(this)">
+                        <i class="fas fa-trash-alt mr-1"></i> Delete
+                    </button>
+                `;
+                employeeListDiv.appendChild(employeeCard);
+            });
+        }
+
+        addEmployeeForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = newEmployeeNameInput.value;
+            const username = newEmployeeUsernameInput.value;
+            const password = newEmployeePasswordInput.value;
+            const officeLocationId = newEmployeeOfficeSelect.value;
+
+            if (!officeLocationId) {
+                showNotification('Error', 'Please select an office for the new employee.', 'red');
+                return;
+            }
+
+            showLoading('Adding employee...');
+            try {
+                const response = await apiRequest('/users', 'POST', { name, username, password, officeLocationId });
+                showNotification('Success', response.message, 'green');
+                addEmployeeForm.reset();
